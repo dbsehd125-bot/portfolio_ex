@@ -12,7 +12,6 @@ let works = [
 ];
 function App() {
   const [id, setId] = useState(1);
-  const selectedWork = works.find((work) => work.id === selectedId);
   const work = works.find((w) => w.id === id);
 
   const handlePrev = () => {
