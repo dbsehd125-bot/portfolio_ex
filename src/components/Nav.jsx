@@ -1,17 +1,18 @@
-function Nav({ data, onChangeMode }) {
+import "./Nav.css";
+function Nav({ data, activeId, onChangeMode }) {
   return (
     <nav>
-      <ul>
-        {data.map((work) => (
-          <li key={work.id}>
-            <a href=""
-              onClick={(e) => {
-                e.preventDefault();
-                onChangeMode(work.id);
-              }}
-            >
-              {work.title}
-            </a>
+      <ul className="menu">
+        {data.map(work => (
+          <li
+            key={work.id}
+            className={activeId === work.id ? "active" : ""}
+            onClick={e => {
+              e.preventDefault();
+              onChangeMode(work.id);
+            }}
+          >
+            <button aria-current={activeId === work.id ? true : false}>{work.title}</button>
           </li>
         ))}
       </ul>

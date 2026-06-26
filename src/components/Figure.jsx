@@ -1,10 +1,8 @@
-function Figure({ data = {} }) {
-  const { url, desc } = data;
-
+function Figure({ data }) {
   return (
     <figure>
-      <img alt={desc} src={url} />
-      <figcaption>{desc}</figcaption>
+      <img alt={data.desc} src={data.url} />
+      <figcaption>{data.desc}</figcaption>
     </figure>
   );
 }

@@ -2,6 +2,8 @@ import "./App.css";
 import Header from "./components/Header";
 import Nav from "./components/Nav";
 import Figure from "./components/Figure";
+import Controls from "./components/Controls";
+
 import { useState } from "react";
 
 let works = [
@@ -34,12 +36,25 @@ let works = [
 function App() {
   const [id, setId] = useState(1);
   const work = works.find(w => w.id === id);
+  const activeIndex = works.findIndex(w => w.id === id);
+  const prevWork = activeIndex > 0 ? works[activeIndex - 1] : null;
+  const nextWork =
+    activeIndex < works.length - 1 ? works[activeIndex + 1] : null;
 
   return (
     <>
       <Header />
-      <Nav data={works} currentId={id} onChangeMode={id => setId(id)} />
+      <Nav data={works} activeId={id} onChangeMode={_id => {
+        setId(_id);
+      }} />
       {work && <Figure data={work} />}
+      <Controls
+        prevWork={prevWork}
+        nextWork={nextWork}
+        onChangeMode={_id => {
+          setId(_id);
+        }}
+      />
     </>
   );
 }
